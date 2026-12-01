@@ -1,0 +1,31 @@
+import { Container } from "./Layout";
+
+export const Testimonial = () => {
+  return (
+    <section id="testimonio" className="py-12 md:py-20 scroll-mt-20">
+      <Container>
+        <div className="bg-white rounded-3xl p-8 md:p-10 border border-[#f0dde4] flex gap-6 md:gap-8 items-start hover:shadow-lg transition-all">
+          {/* Avatar */}
+          <div className="flex-shrink-0">
+            <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-[#FBEAF0] to-[#FCF4F0] border-4 border-[#C9A24B] flex items-center justify-center text-gray-400 flex-shrink-0">
+              <i className="ti ti-user text-3xl"></i>
+            </div>
+          </div>
+
+          {/* Content */}
+          <div className="flex-1 space-y-2">
+            <p className="text-xs md:text-sm font-semibold text-[#993556] uppercase tracking-wide">
+              Sobre mí
+            </p>
+            <h3 className="text-2xl md:text-3xl font-serif font-bold text-[#72243E]">
+              Hola, soy Karen
+            </h3>
+            <p className="text-sm md:text-base text-[#7d6b6b] leading-relaxed">
+              Licenciada en Educación Infantil con más de 10 años de experiencia. Acompaño el desarrollo de tu bebé con experiencia, dedicación y mucho amor.
+            </p>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+};

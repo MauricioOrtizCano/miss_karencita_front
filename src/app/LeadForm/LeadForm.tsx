@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import React from "react";
 import { useState } from "react"
@@ -135,93 +135,103 @@ export const LeadForm = () => {
     }
     
     return (
-        <div className="grid gap-4 w-4/5 bg-[#fbeaf0] place-self-center py-[18px] text-[#8a3d5a] rounded-xl">
-            <div className="place-self-center w-4/5 grid gap-4">
-                <h2 className="place-self-center text-2xl">Cuéntanos de tu bebé</h2>
-                <form
-                    onSubmit={onSubmit}
-                    className="space-y-4"
-                >
-                    <div className="relative">
-                        <i className="ti ti-user absolute left-4 top-1/2 -translate-y-1/2 text-[#c4a9b4] pointer-events-none" ></i>
-                        <input
-                            name="caregiverName"
-                            type="text"
-                            placeholder="Tú nombre"
-                            onChange={(e) => handlerChangeInput(e.target.name, e.target.value)}
-                            value={leadData.caregiverName}
-                            className="w-full px-4 py-3 bg-white border border-pink-100 rounded-xl text-sm focus:border-pink-400 focus:outline-none transition pl-11 placeholder:text-[#c4a9b4]"
-                        />
+        <div id="contacto" className="bg-[#FBEAF0] py-12 md:py-20 scroll-mt-20">
+            <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="bg-gradient-to-b from-[#FBEAF0] to-[#FCF4F0] rounded-3xl p-8 md:p-10 space-y-6">
+                    <div className="text-center space-y-2">
+                        <h2 className="text-3xl md:text-4xl font-serif font-bold text-[#8a3d5a]">
+                            Cuéntanos más de tu bebé o bebés
+                        </h2>
                     </div>
 
-                    <div className="relative">
-                        <i className="ti ti-brand-whatsapp absolute left-4 top-1/2 -translate-y-1/2 text-[#c4a9b4] pointer-events-none" ></i>
-                        <input
-                            name="caregiverWhatsapp"
-                            type="text"
-                            placeholder="WhatsApp"
-                            onChange={(e) => handlerChangeInput(e.target.name, e.target.value)}
-                            value={leadData.caregiverWhatsapp}
-                            className="w-full px-4 py-3 bg-white border border-pink-100 rounded-xl text-sm focus:border-pink-400 focus:outline-none transition pl-11 placeholder:text-[#c4a9b4]"
-                        />
-                    </div>
-
-                    <div className="relative">
-                        <i className="ti ti-mail absolute left-4 top-1/2 -translate-y-1/2 text-[#c4a9b4] pointer-events-none" ></i>
-                        <input
-                            name="caregiverEmail"
-                            placeholder="Correo"
-                            type="text"
-                            onChange={(e) => handlerChangeInput(e.target.name, e.target.value)}
-                            value={leadData.caregiverEmail}
-                            className="w-full px-4 py-3 bg-white border border-pink-100 rounded-xl text-sm focus:border-pink-400 focus:outline-none transition pl-11 placeholder:text-[#c4a9b4]"
-                        />
-                    </div>
-
-                    {leadData.children.map((child, i) => {
-                        return (
-                            <ChildForm
-                                key={`child_${i}`}
-                                handler={handlerChildInput}
-                                handlerRemove={handlerRemove}
-                                childInfo={child}
-                                index={i}
+                    <form
+                        onSubmit={onSubmit}
+                        className="space-y-4"
+                    >
+                        <div className="relative">
+                            <i className="ti ti-user absolute left-4 top-1/2 -translate-y-1/2 text-[#D4537E] pointer-events-none" ></i>
+                            <input
+                                name="caregiverName"
+                                type="text"
+                                placeholder="Tu nombre"
+                                onChange={(e) => handlerChangeInput(e.target.name, e.target.value)}
+                                value={leadData.caregiverName}
+                                className="w-full px-4 py-3 bg-white border border-[#f0dde4] rounded-xl text-sm focus:border-[#D4537E] focus:outline-none transition pl-11 placeholder:text-[#c4a9b4] text-[#c4a9b4] focus:text-[#745d66]"
                             />
-                        )
-                    })}
+                        </div>
 
-                    <button
-                        type="button"
-                        onClick={handlerAdd}
-                        className="text-[#ee6794] hover:text-[#f80053]"
-                    >
-                        + Agregar otro bebé
-                    </button>
+                        <div className="relative">
+                            <i className="ti ti-brand-whatsapp absolute left-4 top-1/2 -translate-y-1/2 text-[#D4537E] pointer-events-none" ></i>
+                            <input
+                                name="caregiverWhatsapp"
+                                type="text"
+                                placeholder="WhatsApp"
+                                onChange={(e) => handlerChangeInput(e.target.name, e.target.value)}
+                                value={leadData.caregiverWhatsapp}
+                                className="w-full px-4 py-3 bg-white border border-[#f0dde4] rounded-xl text-sm focus:border-[#D4537E] focus:outline-none transition pl-11 placeholder:text-[#c4a9b4]"
+                            />
+                        </div>
 
-                    <hr></hr>
-                    <div className="flex justify-start gap-4 items-center">
-                        <input
-                            name="caregiverDataAuthorization"
-                            type="checkbox"
-                            onChange={(e) => handlerCheckBox(e.target.checked)}
-                            checked={leadData.caregiverDataAuthorization}
-                            className="accent-pink-500"
-                        />
-                        <span className="grow">Autorizas el tratamiento de tus datos personales.</span>
-                    </div>
+                        <div className="relative">
+                            <i className="ti ti-mail absolute left-4 top-1/2 -translate-y-1/2 text-[#D4537E] pointer-events-none" ></i>
+                            <input
+                                name="caregiverEmail"
+                                placeholder="Correo"
+                                type="text"
+                                onChange={(e) => handlerChangeInput(e.target.name, e.target.value)}
+                                value={leadData.caregiverEmail}
+                                className="w-full px-4 py-3 bg-white border border-[#f0dde4] rounded-xl text-sm focus:border-[#D4537E] focus:outline-none transition pl-11 placeholder:text-[#c4a9b4]"
+                            />
+                        </div>
 
-                    
-                    <button
-                        type="submit"
-                        className="flex items-center justify-center gap-2 bg-[#ee8b8b] w-full p-2 rounded-xl text-[#fff] transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110 hover:bg-[#ff4141]"
-                    >
-                        <i className="ti ti-send"></i>
-                        Enviar
-                    </button>
-                    
+                        <div className="space-y-3">
+                            {leadData.children.map((child, i) => {
+                                return (
+                                    <ChildForm
+                                        key={`child_${i}`}
+                                        handler={handlerChildInput}
+                                        handlerRemove={handlerRemove}
+                                        childInfo={child}
+                                        index={i}
+                                    />
+                                )
+                            })}
+                        </div>
 
-                </form>
+                        <button
+                            type="button"
+                            onClick={handlerAdd}
+                            className="text-sm text-[#D4537E] hover:text-[#993556] font-semibold flex items-center gap-2 transition"
+                        >
+                            <i className="ti ti-plus"></i>
+                            Agregar otro bebé
+                        </button>
+
+                        <div className="border-t border-[#f0dde4] pt-4">
+                            <div className="flex items-start gap-3">
+                                <input
+                                    name="caregiverDataAuthorization"
+                                    type="checkbox"
+                                    onChange={(e) => handlerCheckBox(e.target.checked)}
+                                    checked={leadData.caregiverDataAuthorization}
+                                    className="mt-1 accent-[#D4537E] cursor-pointer"
+                                />
+                                <span className="text-xs md:text-sm text-[#7d6b6b]">
+                                    Autorizas el tratamiento de tus datos personales.
+                                </span>
+                            </div>
+                        </div>
+
+                        <button
+                            type="submit"
+                            className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
+                        >
+                            <i className="ti ti-send"></i>
+                            Enviar
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
     )
-} 
+}
