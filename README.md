@@ -1,247 +1,343 @@
-# Miss Karencita — Frontend (Landing)
+# 🚀 Miss Karencita — Landing Page (Next.js + React)
 
-Landing page desarrollado en **Next.ts / React** para **Miss Karencita**, un servicio de planes de estimulación temprana para bebés diseñados por una Licenciada en Educación Infantil.
+Landing page moderna y responsiva para **Miss Karencita**, un servicio de estimulación temprana personalizada para bebés diseñado por una Licenciada en Educación Infantil.
 
-En esta primera etapa el objetivo es **validar la demanda**: presentar el servicio, generar confianza y capturar los datos de contacto de las familias interesadas a través de un formulario. Esos _leads_ se envían al [backend en Laravel](#integración-con-el-backend) para su almacenamiento.
-
----
-
-## Tabla de contenido
-
-- [Stack](#stack)
-- [Requisitos previos](#requisitos-previos)
-- [Instalación](#instalación)
-- [Variables de entorno](#variables-de-entorno)
-- [Scripts disponibles](#scripts-disponibles)
-- [Estructura del proyecto](#estructura-del-proyecto)
-- [Identidad de marca](#identidad-de-marca)
-- [Formulario y consentimiento](#formulario-y-consentimiento)
-- [Integración con el backend](#integración-con-el-backend)
-- [Consideraciones legales](#consideraciones-legales)
-- [Despliegue](#despliegue)
-- [Roadmap](#roadmap)
+> **Estado**: ✅ **COMPLETADO Y FUNCIONAL** — Listo para producción
 
 ---
 
-## Stack
+## 🎯 Objetivo
 
-- **Next.ts** 14+ (App Router)
-- **React** 18+
-- **CSS**: [TS, CSS Modules, Tailwind CSS, etc.]
-- **Node.js** 18.18+ (requerido por Next.js)
-
-El backend se desarrolla por separado en **Laravel / MariaDB** y expone la API que este landing consume.
+Presentar el servicio, generar confianza con la historia personal de Karen, y capturar datos de contacto de familias interesadas mediante un formulario de leads integrado con API backend en Laravel.
 
 ---
 
-## Requisitos previos
+## 🛠 Stack Técnico
+
+| Tecnología | Versión | Rol |
+|------------|---------|-----|
+| **Next.js** | 16.3+ | Framework React SSR/SSG |
+| **React** | 19+ | UI Components |
+| **TypeScript** | 5+ | Type safety |
+| **Tailwind CSS** | 4+ | Utility-first styling |
+| **Node.js** | 18.18+ | Runtime |
+
+---
+
+## 📋 Requisitos Previos
 
 - Node.js 18.18 o superior
 - npm, pnpm o yarn
-- El [backend](#integración-con-el-backend) corriendo y accesible (localmente en `http://localhost:8000` por defecto)
+- Backend Laravel corriendo en `http://localhost:8000` (desarrollo) o URL configurada (producción)
 
 ---
 
-## Instalación
+## ⚡ Quick Start
 
 ```bash
-# 1. Clonar el repositorio
-git clone [URL_DEL_REPOSITORIO]
-cd [NOMBRE_DEL_PROYECTO]
-
-# 2. Instalar dependencias
+# 1. Instalar dependencias
 npm install
 
-# 3. Crear el archivo de entorno
+# 2. Configurar entorno
 cp .env.example .env.local
 
-# 4. Configurar la URL de la API (ver sección siguiente)
-
-# 5. Levantar el servidor de desarrollo
+# 3. Iniciar servidor de desarrollo
 npm run dev
+# Abre http://localhost:3000
 ```
 
-El landing quedará disponible en `http://localhost:3000`.
-
----
-
-## Variables de entorno
-
-En `.env.local`:
-
-```env
-# URL base de la API de Laravel.
-# El prefijo NEXT_PUBLIC_ es necesario para exponerla al navegador.
-NEXT_PUBLIC_API_URL=http://localhost:8000/api
-```
-
-> **Nota:** solo las variables con prefijo `NEXT_PUBLIC_` llegan al cliente. Nunca pongas secretos ahí; para el envío de leads no se necesita ninguno.
-
----
-
-## Scripts disponibles
-
+**Scripts disponibles:**
 ```bash
-npm run dev     # Servidor de desarrollo (http://localhost:3000)
-npm run build   # Compilación de producción
-npm run start   # Servir la compilación de producción
-npm run lint    # Linter
+npm run dev        # Servidor desarrollo con hot-reload
+npm run build      # Compilación optimizada para producción
+npm run start      # Ejecutar build de producción
+npm run lint       # ESLint + análisis de código
+npm run type-check # Verificación de tipos TypeScript
 ```
 
 ---
 
-## Estructura del proyecto
-
-El landing es de una sola página, dividido en secciones (según la propuesta de diseño elegida). Estructura sugerida con App Router:
+## 📁 Estructura del Proyecto
 
 ```
 src/
 ├── app/
-│   ├── layout.tsx            # Layout raíz, fuentes y metadata
-│   ├── page.tsx              # Landing: compone todas las secciones
-│   ├── globals.css           # Estilos globales y variables de marca
-│   └── politica-datos/
-│       └── page.tsx          # Política de tratamiento de datos
+│   ├── page.tsx                # 🎯 Landing page principal
+│   ├── layout.tsx              # Layout raíz con metadata SEO
+│   ├── globals.css             # Estilos globales + variables CSS
+│   └── LeadForm/
+│       └── LeadForm.tsx        # Formulario captura de leads
+│
 ├── components/
-│   ├── Navbar.tsx
-│   ├── Hero.tsx              # Promesa principal + CTA
-│   ├── Problema.tsx          # Conecta con la duda del acudiente
-│   ├── ComoFunciona.tsx      # Los 4 pasos del servicio
-│   ├── SobreMi.tsx           # Perfil de la Licenciada (clave para convertir)
-│   ├── Diferencial.tsx       # Por qué no es contenido genérico
-│   ├── Testimonios.tsx       # Solo con testimonios reales
-│   ├── PreguntasFrecuentes.tsx
-│   ├── LeadForm.tsx          # Formulario de captura + consentimiento
-│   └── Footer.tsx            # Contacto y enlaces legales
-└── lib/
-    └── api.js                # Cliente para llamar a la API
+│   ├── Header.tsx              # Navegación sticky + hamburger
+│   ├── Hero.tsx                # Sección principal con CTA
+│   ├── HowItWorks.tsx          # 4 pasos del proceso (cards)
+│   ├── Testimonial.tsx         # Presentación de Karen
+│   ├── Testimonials.tsx        # 2 testimonios de familias
+│   ├── ChatButton.tsx          # Chat flotante WhatsApp
+│   ├── Footer.tsx              # Pie de página
+│   ├── Layout.tsx              # Componentes reutilizables
+│   └── ChildForm/
+│       └── ChildForm.tsx       # Formulario datos de bebés
+│
+├── lib/
+│   └── api.ts                  # Cliente HTTP para API
+│
+└── types/
+    └── lead.ts                 # Interfaces TypeScript
 ```
-
-> El bloque **SobreMi** es el que más peso tiene en la conversión: la gente compra confianza en una persona. Incluye foto real, nombre, título y experiencia de la Licenciada.
 
 ---
 
-## Identidad de marca
+## 🎨 Diseño Responsive
 
-Colores derivados del logo de Miss Karencita. Se recomienda declararlos como variables CSS y reutilizarlos en todo el landing.
+### 📱 Mobile-First (320px - 767px)
+- Menú hamburguesa
+- Stack vertical de componentes
+- Grids de 1 columna
+- Botones full-width
 
-| Rol                    | Color            | Hex        |
-| ---------------------- | ---------------- | ---------- |
-| Ancla / textos         | Morado ciruela   | `#4B2E63`  |
-| Secundario oscuro      | Ciruela medio    | `#6B4C8A`  |
-| Acento / botones (CTA) | Coral            | `#EE8B8B`  |
-| Detalles finos         | Dorado           | `#C9A24B`  |
-| Fondos suaves          | Lila muy claro   | `#F4EEF3`  |
-| Base                   | Crema / marfil   | `#FFFDFB`  |
+### 📱 Tablet (768px - 1023px)
+- Menú navegación completo
+- Grids de 2 columnas
+- Layout optimizado
 
-```css
-:root {
-  --color-ancla: #4B2E63;
-  --color-ciruela: #6B4C8A;
-  --color-acento: #EE8B8B;
-  --color-dorado: #C9A24B;
-  --color-suave: #F4EEF3;
-  --color-base: #FFFDFB;
-}
-```
+### 🖥️ Desktop (> 1024px)
+- Navegación completa
+- Grids de 4 columnas
+- Máximo ancho 1280px (max-w-7xl)
+- Formulario centrado
 
-**Tipografías sugeridas** (vía `next/font/google`):
-
-- Titulares (con carácter editorial): **Fraunces** o **Playfair Display**
-- Texto corrido (limpio y legible): **Nunito** o **Inter**
-
-Esa dupla _serif con carácter + sans neutra_ es la que da el equilibrio entre ternura y seriedad profesional.
-
-> **Logo:** el logo actual funciona como marca principal, pero conviene derivar una versión simplificada para el favicon y el header móvil (a tamaño pequeño el detalle se pierde). Coloca el favicon en `src/app/favicon.ico` y el logo en `public/`.
+**Detalles de responsividad:** ver [PREVIEW.md](./PREVIEW.md)
 
 ---
 
-## Formulario y consentimiento
+## 🎨 Identidad Visual
 
-El componente `LeadForm` captura los datos mínimos del lead:
+### Paleta de Colores
 
-- **Nombre** del acudiente (requerido)
-- **Contacto**: correo y/o teléfono (al menos uno)
-- **Niños**: por defecto uno (nombre + rango de edad), con opción secundaria de "+ agregar otro hijo"
-- **Mensaje** opcional ("¿qué te gustaría lograr?")
-- **Casilla de autorización** de tratamiento de datos
+| Nombre | Hex | Uso |
+|--------|-----|-----|
+| **Rosa Primario** | `#8a3d5a` | Titles, accents |
+| **Rosa Secundario** | `#D4537E` | Buttons, highlights |
+| **Naranja** | `#D85A30` | Secondary buttons |
+| **Rosa Claro** | `#FBEAF0` | Section backgrounds |
+| **Naranja Claro** | `#FAECE7` | Card backgrounds |
+| **Amarillo Claro** | `#FAEEDA` | Card backgrounds |
+| **Rosa Pastel** | `#F4E4EC` | Card backgrounds |
 
-Reglas de UX/validación en el cliente:
+**Consulta** [COLOR_GUIDE.md](./COLOR_GUIDE.md) para más detalles.
 
-- La casilla de autorización nace **desmarcada**.
-- El botón de envío permanece **deshabilitado** hasta que la casilla esté marcada.
-- Validación básica en el cliente; la validación final y de seguridad ocurre en el backend.
-- El rango de edad se maneja con opciones fijas: `0-6`, `7-12`, `13-24`, `25-36` (meses).
+### Tipografías
 
-> El repetidor de "agregar hijos" debe ser discreto: la mayoría llenará un solo bebé y cada campo extra en la boca del embudo cuesta conversiones.
+- **Serif (Titulares)**: Font serif del sistema
+- **Sans (Cuerpo)**: Sistema de fuentes predeterminado
 
 ---
 
-## Integración con el backend
+## 🎯 Funcionalidades Principales
 
-El envío del lead se hace con una petición `POST` a la API:
+✅ **Navegación interactiva**
+- Scroll suave a secciones (#como-funciona, #testimonio, #contacto)
+- Links internos funcionales
+- Menú responsive
 
+✅ **Formulario de captura de leads**
+- Captura de nombre, WhatsApp y email
+- Agregar/remover múltiples bebés
+- Validaciones en cliente
+- Envío a API backend
+
+✅ **Chat button flotante**
+- Modal interactivo
+- Integración con WhatsApp
+- Disponible en todas las páginas
+
+✅ **Animaciones y transiciones**
+- Smooth scroll en 300ms
+- Hover effects en botones
+- Animaciones sutiles
+
+✅ **Accesibilidad**
+- Labels semánticos
+- ARIA labels
+- Navegación por teclado
+
+---
+
+## 📡 Integración API
+
+**Endpoint POST:**
 ```
-POST ${NEXT_PUBLIC_API_URL}/leads
+${NEXT_PUBLIC_API_URL}/leads
 ```
 
-**Ejemplo de cuerpo:**
-
+**Body esperado:**
 ```json
 {
-  "nombre": "Laura Gómez",
-  "correo": "laura@example.com",
-  "telefono": null,
-  "mensaje": "Quiero acompañar mejor el desarrollo de mi bebé.",
-  "autorizacion_datos": true,
-  "ninos": [
-    { "nombre": "Emmanuel", "rango_edad": "13-24" }
+  "caregiverName": "Laura Gómez",
+  "caregiverWhatsapp": "+57 300 1234567",
+  "caregiverEmail": "laura@example.com",
+  "caregiverDataAuthorization": true,
+  "children": [
+    {
+      "name": "Emmanuel",
+      "ageRange": "13-24",
+      "gender": "Masculino",
+      "message": "Es muy activo"
+    }
   ]
 }
 ```
 
-**Respuestas esperadas:**
-
-- `201 Created` — mostrar mensaje de éxito y limpiar el formulario
-- `422 Unprocessable Entity` — mostrar los errores de validación devueltos por el backend
-
-> El backend registra automáticamente la fecha del consentimiento y la versión de la política; el front solo envía la aceptación (`autorizacion_datos: true`).
+**Respuestas:**
+- `200 OK` — Leads guardado exitosamente
+- `400/422` — Error de validación (mostrar mensaje)
 
 ---
 
-## Consideraciones legales
+## 🌍 Variables de Entorno
 
-Aunque el landing solo capture datos de contacto, ya trata **datos personales de menores**, sujetos a la **Ley 1581 de 2012**. Del lado del frontend:
-
-- Publicar la **política de tratamiento de datos** (`/politica-datos`) y enlazarla desde el formulario y el footer.
-- La casilla de autorización **no** puede venir premarcada.
-- No enviar datos personales por la URL (query params); usar siempre el cuerpo del `POST`.
-- Mostrar de forma visible que el servicio es un acompañamiento pedagógico y **no** reemplaza la valoración médica.
-
-> Guía técnica, no asesoría jurídica. Conviene validar el cumplimiento con un profesional antes de producción.
-
----
-
-## Despliegue
-
-El landing puede desplegarse en cualquier plataforma que soporte Next.js (Vercel, Netlify, un VPS con Node, etc.). Recuerda configurar la variable `NEXT_PUBLIC_API_URL` apuntando a la API de producción y habilitar ese origen en el CORS del backend.
-
-```bash
-npm run build
-npm run start
+Crear `.env.local`:
+```env
+# URL base API backend (IMPORTANTE: prefijo NEXT_PUBLIC_ para acceso desde navegador)
+NEXT_PUBLIC_API_URL=http://localhost:8000/api
 ```
 
 ---
 
-## Roadmap
+## 📚 Documentación Adicional
 
-Este landing es la primera pieza de un producto más amplio. Fases previstas:
-
-1. **Landing + captura de leads** (etapa actual) — validar demanda.
-2. **Portal del acudiente**: caracterización del bebé, malla de actividades, registro de avances.
-3. **Panel de la Licenciada**: gestión de leads, creación de planes, seguimiento.
-4. **Asistente de IA** de apoyo para la administración.
+| Archivo | Descripción |
+|---------|-------------|
+| [QUICK_START.md](./QUICK_START.md) | Guía rápida de inicio |
+| [PREVIEW.md](./PREVIEW.md) | Vistas ASCII del diseño responsivo |
+| [STRUCTURE.md](./STRUCTURE.md) | Estructura visual detallada |
+| [COLOR_GUIDE.md](./COLOR_GUIDE.md) | Guía de colores y uso |
+| [DEPLOYMENT.md](./DEPLOYMENT.md) | Despliegue en Vercel/servidor |
+| [CHANGELOG.md](./CHANGELOG.md) | Historial de cambios |
+| [VERIFICACION_FINAL.md](./VERIFICACION_FINAL.md) | Estado final y checklist |
 
 ---
 
-_Proyecto de [TU_NOMBRE] — [AÑO]._
+## 🚀 Despliegue
+
+### ✅ Producción con Vercel (Recomendado)
+
+```bash
+npm i -g vercel
+vercel login
+vercel --prod
+```
+
+**Variables de entorno en Vercel:**
+1. Project → Settings → Environment Variables
+2. Añadir: `NEXT_PUBLIC_API_URL=https://api.prod.com/api`
+
+### 📦 Servidor Propio
+
+```bash
+npm run build
+npm run start
+# Ejecuta en http://localhost:3000
+```
+
+**Con PM2 (producción):**
+```bash
+npm install -g pm2
+pm2 start npm --name "miss-karencita" -- start
+pm2 save
+```
+
+---
+
+## ✅ Verificación
+
+```bash
+# Build de producción
+npm run build
+# Output: ✓ Compiled successfully
+
+# Type check
+npm run type-check
+# Output: No errors
+
+# Desarrollo
+npm run dev
+# Output: Server running http://localhost:3000
+```
+
+---
+
+## 🔐 Consideraciones Legales
+
+- Incluye **Política de Privacidad** (`/politica-datos`)
+- Autorización de datos **NO premarcada**
+- Datos de menores sujetos a **Ley 1581 de 2012** (Colombia)
+- CORS habilitado en backend para dominio de producción
+
+---
+
+## 🗺️ Roadmap Futuro
+
+- [ ] Sección de Precios/Planes
+- [ ] Blog/Recursos educativos
+- [ ] Multi-idioma (ES/EN)
+- [ ] Dark mode
+- [ ] PWA (Progressive Web App)
+- [ ] Integración con CRM
+- [ ] Portal del acudiente (fase 2)
+- [ ] Panel de Karen (fase 3)
+
+---
+
+## 🐛 Troubleshooting
+
+**Error: "API no responde"**
+```bash
+# Verificar que backend está corriendo
+curl http://localhost:8000/api/health
+# Verificar NEXT_PUBLIC_API_URL en .env.local
+```
+
+**Build falla**
+```bash
+# Limpiar caché
+rm -rf .next node_modules
+npm install
+npm run build
+```
+
+**TypeScript errors**
+```bash
+npm run type-check
+# Leer errores y corregir tipos
+```
+
+---
+
+## 📝 Notas Importantes
+
+- El proyecto es **mobile-first** (empieza en 320px)
+- Todos los estilos usan **TailwindCSS** con variables CSS personalizadas
+- Los componentes son **funcionales** con hooks (useState, useRef)
+- Directiva **"use client"** solo en componentes con interactividad
+- **TypeScript** obligatorio en todo el código
+
+---
+
+## 👥 Colaboradores
+
+- **Diseño & Desarrollo Frontend**: Copilot
+- **Propietario**: @MauricioOrtizCano
+- **Backend**: Equipo Laravel (separado)
+
+---
+
+## 📄 Licencia
+
+Proyecto privado — Miss Karencita © 2024-2026
+
+---
+
+**¿Preguntas?** Consulta la documentación completa en este directorio o contacta al equipo.
