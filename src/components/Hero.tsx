@@ -1,6 +1,22 @@
+'use client'
+
+import { useEffect, useState } from "react";
 import { Container } from "./Layout";
 
 export const Hero = ({ onCtaClick }: { onCtaClick?: () => void }) => {
+
+  const [indexImages, setIndexImages] = useState(0)
+  
+  const images = ['/hero-1.jpg', '/hero-2.jpg', '/hero-3.jpg']
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIndexImages(prev => (prev + 1) % images.length)
+    }, 4000)
+
+    return () => clearInterval(interval)
+  }, [])
+
   return (
     <section className="relative py-12 md:py-20">
       <Container>
@@ -8,9 +24,9 @@ export const Hero = ({ onCtaClick }: { onCtaClick?: () => void }) => {
           {/* Image Section */}
           <div className="relative order-2 md:order-1">
             <div className="relative h-72 md:h-96 rounded-3xl overflow-hidden bg-gradient-to-b from-[#F5C4B3] to-[#F5C4B3] shadow-lg hover:shadow-xl transition-all">
-              <div className="absolute inset-0 flex items-center justify-center text-gray-400">
-                <img src="/portada.svg"/>
-              </div>
+              {images.map((img, inx) => (
+                <img key={inx} src={img} alt="Bebé explorando una actividad sensorial de Miss Karencita" className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-3000 ${indexImages === inx ? 'opacity-100' : 'opacity-0'}`}/>
+              ))}
             </div>
           </div>
 
