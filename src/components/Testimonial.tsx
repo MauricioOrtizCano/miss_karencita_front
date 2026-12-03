@@ -18,10 +18,10 @@ export const Testimonial = () => {
               Sobre mí
             </p>
             <h3 className="text-2xl md:text-3xl font-serif font-bold text-[#72243E]">
-              Hola, soy Karen
+              Hola, soy Karen, Licenciada en Educación Infantil 💛
             </h3>
             <p className="text-sm md:text-base text-[#7d6b6b] leading-relaxed">
-              Licenciada en Educación Infantil con más de 10 años de experiencia. Acompaño el desarrollo de tu bebé con experiencia, dedicación y mucho amor.
+              Llevo más de 5 años acompañando a familias en los primeros años de sus bebés, esos en los que cada logro como un gateo, una palabra, un juego nuevo que construyen las bases de toda su vida. Mi forma de trabajar parte de observar y respetar el ritmo de cada niño, para estimularlo desde el juego y el cariño, nunca desde la presión. Aquí no vas a encontrar fórmulas mágicas, sino un plan pensado para tu bebé y alguien que camina el proceso a tu lado.
             </p>
           </div>
         </div>

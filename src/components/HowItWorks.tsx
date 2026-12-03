@@ -5,7 +5,7 @@ export const HowItWorks = () => {
     {
       number: 1,
       icon: "ti-clipboard-heart",
-      title: "Caracterización",
+      title: "Tamizaje pedagógico",
       bgColor: "bg-[#FBEAF0]",
       borderColor: "border-[#f3d4e0]",
       textColor: "text-[#D4537E]",
