@@ -3,64 +3,66 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fff9f5;
-  --foreground: #171717;
-  --primary: #8a3d5a;
-  --primary-light: #D4537E;
-  --accent: #EE8B8B;
-  --accent-dark: #D85A30;
+    --background: #fff9f5;
+    --foreground: #171717;
+    --primary: #8a3d5a;
+    --primary-light: #d4537e;
+    --accent: #ee8b8b;
+    --accent-dark: #d85a30;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #fff9f5;
-    --foreground: #ededed;
-  }
+    :root {
+        --background: #fff9f5;
+        --foreground: #ededed;
+    }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "Noto Serif", serif;
-  line-height: 1.6;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: "Noto Serif", serif;
+    line-height: 1.6;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 /* Smooth transitions for all interactive elements */
-button, input, select, textarea {
-  transition: all 300ms ease-out;
+button,
+input,
+select,
+textarea {
+    transition: all 300ms ease-out;
 }
 
 /* Remove default focus outline and add custom one */
 :focus-visible {
-  outline: 2px solid var(--primary-light);
-  outline-offset: 2px;
+    outline: 2px solid var(--primary-light);
+    outline-offset: 2px;
 }
 
 /* Utility classes */
 .gradient-text {
-  background: linear-gradient(135deg, #8a3d5a, #D4537E);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+    background: linear-gradient(135deg, #8a3d5a, #d4537e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .gradient-button {
-  background: linear-gradient(135deg, #EE8B8B, #D4537E);
+    background: linear-gradient(135deg, #ee8b8b, #d4537e);
 }
 
 .glass-effect {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
 }
-

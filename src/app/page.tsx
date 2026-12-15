@@ -24,11 +24,11 @@ export default function Home() {
             <HowItWorks />
             <Testimonial />
             <Testimonials />
-            
+
             <section ref={formRef} className="py-12 md:py-20 scroll-mt-20">
                 <LeadForm />
             </section>
-            
+
             <Footer />
             <ChatButton />
         </div>

@@ -1,8 +1,8 @@
-export type AgeRange = '6-8' | '9-12' | '13-18' | '19-24' | '25-36'
+export type AgeRange = "6-8" | "9-12" | "13-18" | "19-24" | "25-36";
 
 export interface Child {
     name: string;
-    ageRange: AgeRange;
+    ageRange?: AgeRange;
     gender?: string;
     message?: string;
 }
@@ -23,8 +23,8 @@ export interface MethodResponse {
 }
 
 export interface ChildFormProps {
-    childInfo: Child,
-    index: number,
-    handler: (pos: number, field: string, value: string) => void
-    handlerRemove: (pos: number) => void
+    childInfo: Child;
+    index: number;
+    handler: (pos: number, field: string, value: string) => void;
+    handlerRemove: (pos: number) => void;
 }

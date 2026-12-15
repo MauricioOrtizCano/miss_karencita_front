@@ -14,13 +14,13 @@ Presentar el servicio, generar confianza con la historia personal de Karen, y ca
 
 ## 🛠 Stack Técnico
 
-| Tecnología | Versión | Rol |
-|------------|---------|-----|
-| **Next.js** | 16.3+ | Framework React SSR/SSG |
-| **React** | 19+ | UI Components |
-| **TypeScript** | 5+ | Type safety |
-| **Tailwind CSS** | 4+ | Utility-first styling |
-| **Node.js** | 18.18+ | Runtime |
+| Tecnología       | Versión | Rol                     |
+| ---------------- | ------- | ----------------------- |
+| **Next.js**      | 16.3+   | Framework React SSR/SSG |
+| **React**        | 19+     | UI Components           |
+| **TypeScript**   | 5+      | Type safety             |
+| **Tailwind CSS** | 4+      | Utility-first styling   |
+| **Node.js**      | 18.18+  | Runtime                 |
 
 ---
 
@@ -47,6 +47,7 @@ npm run dev
 ```
 
 **Scripts disponibles:**
+
 ```bash
 npm run dev        # Servidor desarrollo con hot-reload
 npm run build      # Compilación optimizada para producción
@@ -92,17 +93,20 @@ src/
 ## 🎨 Diseño Responsive
 
 ### 📱 Mobile-First (320px - 767px)
+
 - Menú hamburguesa
 - Stack vertical de componentes
 - Grids de 1 columna
 - Botones full-width
 
 ### 📱 Tablet (768px - 1023px)
+
 - Menú navegación completo
 - Grids de 2 columnas
 - Layout optimizado
 
 ### 🖥️ Desktop (> 1024px)
+
 - Navegación completa
 - Grids de 4 columnas
 - Máximo ancho 1280px (max-w-7xl)
@@ -116,15 +120,15 @@ src/
 
 ### Paleta de Colores
 
-| Nombre | Hex | Uso |
-|--------|-----|-----|
-| **Rosa Primario** | `#8a3d5a` | Titles, accents |
+| Nombre              | Hex       | Uso                 |
+| ------------------- | --------- | ------------------- |
+| **Rosa Primario**   | `#8a3d5a` | Titles, accents     |
 | **Rosa Secundario** | `#D4537E` | Buttons, highlights |
-| **Naranja** | `#D85A30` | Secondary buttons |
-| **Rosa Claro** | `#FBEAF0` | Section backgrounds |
-| **Naranja Claro** | `#FAECE7` | Card backgrounds |
-| **Amarillo Claro** | `#FAEEDA` | Card backgrounds |
-| **Rosa Pastel** | `#F4E4EC` | Card backgrounds |
+| **Naranja**         | `#D85A30` | Secondary buttons   |
+| **Rosa Claro**      | `#FBEAF0` | Section backgrounds |
+| **Naranja Claro**   | `#FAECE7` | Card backgrounds    |
+| **Amarillo Claro**  | `#FAEEDA` | Card backgrounds    |
+| **Rosa Pastel**     | `#F4E4EC` | Card backgrounds    |
 
 **Consulta** [COLOR_GUIDE.md](./COLOR_GUIDE.md) para más detalles.
 
@@ -138,27 +142,32 @@ src/
 ## 🎯 Funcionalidades Principales
 
 ✅ **Navegación interactiva**
+
 - Scroll suave a secciones (#como-funciona, #testimonio, #contacto)
 - Links internos funcionales
 - Menú responsive
 
 ✅ **Formulario de captura de leads**
+
 - Captura de nombre, WhatsApp y email
 - Agregar/remover múltiples bebés
 - Validaciones en cliente
 - Envío a API backend
 
 ✅ **Chat button flotante**
+
 - Modal interactivo
 - Integración con WhatsApp
 - Disponible en todas las páginas
 
 ✅ **Animaciones y transiciones**
+
 - Smooth scroll en 300ms
 - Hover effects en botones
 - Animaciones sutiles
 
 ✅ **Accesibilidad**
+
 - Labels semánticos
 - ARIA labels
 - Navegación por teclado
@@ -168,29 +177,32 @@ src/
 ## 📡 Integración API
 
 **Endpoint POST:**
+
 ```
 ${NEXT_PUBLIC_API_URL}/leads
 ```
 
 **Body esperado:**
+
 ```json
 {
-  "caregiverName": "Laura Gómez",
-  "caregiverWhatsapp": "+57 300 1234567",
-  "caregiverEmail": "laura@example.com",
-  "caregiverDataAuthorization": true,
-  "children": [
-    {
-      "name": "Emmanuel",
-      "ageRange": "13-24",
-      "gender": "Masculino",
-      "message": "Es muy activo"
-    }
-  ]
+    "caregiverName": "Laura Gómez",
+    "caregiverWhatsapp": "+57 300 1234567",
+    "caregiverEmail": "laura@example.com",
+    "caregiverDataAuthorization": true,
+    "children": [
+        {
+            "name": "Emmanuel",
+            "ageRange": "13-24",
+            "gender": "Masculino",
+            "message": "Es muy activo"
+        }
+    ]
 }
 ```
 
 **Respuestas:**
+
 - `200 OK` — Leads guardado exitosamente
 - `400/422` — Error de validación (mostrar mensaje)
 
@@ -199,6 +211,7 @@ ${NEXT_PUBLIC_API_URL}/leads
 ## 🌍 Variables de Entorno
 
 Crear `.env.local`:
+
 ```env
 # URL base API backend (IMPORTANTE: prefijo NEXT_PUBLIC_ para acceso desde navegador)
 NEXT_PUBLIC_API_URL=http://localhost:8000/api
@@ -208,15 +221,15 @@ NEXT_PUBLIC_API_URL=http://localhost:8000/api
 
 ## 📚 Documentación Adicional
 
-| Archivo | Descripción |
-|---------|-------------|
-| [QUICK_START.md](./QUICK_START.md) | Guía rápida de inicio |
-| [PREVIEW.md](./PREVIEW.md) | Vistas ASCII del diseño responsivo |
-| [STRUCTURE.md](./STRUCTURE.md) | Estructura visual detallada |
-| [COLOR_GUIDE.md](./COLOR_GUIDE.md) | Guía de colores y uso |
-| [DEPLOYMENT.md](./DEPLOYMENT.md) | Despliegue en Vercel/servidor |
-| [CHANGELOG.md](./CHANGELOG.md) | Historial de cambios |
-| [VERIFICACION_FINAL.md](./VERIFICACION_FINAL.md) | Estado final y checklist |
+| Archivo                                          | Descripción                        |
+| ------------------------------------------------ | ---------------------------------- |
+| [QUICK_START.md](./QUICK_START.md)               | Guía rápida de inicio              |
+| [PREVIEW.md](./PREVIEW.md)                       | Vistas ASCII del diseño responsivo |
+| [STRUCTURE.md](./STRUCTURE.md)                   | Estructura visual detallada        |
+| [COLOR_GUIDE.md](./COLOR_GUIDE.md)               | Guía de colores y uso              |
+| [DEPLOYMENT.md](./DEPLOYMENT.md)                 | Despliegue en Vercel/servidor      |
+| [CHANGELOG.md](./CHANGELOG.md)                   | Historial de cambios               |
+| [VERIFICACION_FINAL.md](./VERIFICACION_FINAL.md) | Estado final y checklist           |
 
 ---
 
@@ -231,6 +244,7 @@ vercel --prod
 ```
 
 **Variables de entorno en Vercel:**
+
 1. Project → Settings → Environment Variables
 2. Añadir: `NEXT_PUBLIC_API_URL=https://api.prod.com/api`
 
@@ -243,6 +257,7 @@ npm run start
 ```
 
 **Con PM2 (producción):**
+
 ```bash
 npm install -g pm2
 pm2 start npm --name "miss-karencita" -- start
@@ -294,6 +309,7 @@ npm run dev
 ## 🐛 Troubleshooting
 
 **Error: "API no responde"**
+
 ```bash
 # Verificar que backend está corriendo
 curl http://localhost:8000/api/health
@@ -301,6 +317,7 @@ curl http://localhost:8000/api/health
 ```
 
 **Build falla**
+
 ```bash
 # Limpiar caché
 rm -rf .next node_modules
@@ -309,6 +326,7 @@ npm run build
 ```
 
 **TypeScript errors**
+
 ```bash
 npm run type-check
 # Leer errores y corregir tipos
