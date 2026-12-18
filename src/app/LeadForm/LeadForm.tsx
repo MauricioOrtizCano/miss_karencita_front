@@ -275,8 +275,7 @@ export const LeadForm = () => {
                                     Autorizo el tratamiento de mis datos
                                     personales y, cuando los suministre, de los
                                     datos personales del menor, de acuerdo con
-                                    la Política de Tratamiento de Datos
-                                    Personales. Declaro que soy padre, madre o
+                                    la <a href="/politica-datos" target="_blank" rel="noopener noreferrer" className="text-[#D4537E] font-medium underline hover:text-[#993556]">Política de Tratamiento de Datos Personales</a>. Declaro que soy padre, madre o
                                     representante legal del menor y que estoy
                                     facultado(a) para otorgar esta autorización.
                                 </span>

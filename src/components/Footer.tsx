@@ -8,7 +8,7 @@ export const Footer = () => {
                     <p className="text-xs md:text-sm text-[#b5a39b]">
                         Datos tratados con tu autorización ·
                         <a
-                            href="#"
+                            href="/politica-datos"
                             className="hover:text-[#8a3d5a] transition font-semibold"
                         >
                             {" "}

@@ -184,6 +184,7 @@ const sections: Section[] = [
                 items: [
                     "Nombre del bebé o niño/niña.",
                     "Edad o rango de edad.",
+                    "Género (opcional).",
                     "Información adicional relacionada con el interés en los servicios, cuando el representante decida proporcionarla.",
                 ],
             },
