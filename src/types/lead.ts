@@ -1,4 +1,5 @@
 export type AgeRange = "6-8" | "9-12" | "13-18" | "19-24" | "25-36";
+export type TypesAlert = "warning" | "error" | "success" | "info" | "question"
 
 export interface Child {
     name?: string;

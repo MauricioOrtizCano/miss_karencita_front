@@ -3,6 +3,7 @@
 import React from "react";
 import { useState } from "react";
 import { createLead } from "@/lib/api";
+import { showAlert } from "@/lib/alerts";
 import { LeadPayload, Child } from "@/types/lead";
 import { ChildForm } from "../ChildForm/ChildForm";
 import Swal from "sweetalert2";
@@ -81,17 +82,7 @@ export const LeadForm = () => {
 
     const handlerRemove = (position: number) => {
         if (leadData.children.length === 1) {
-            Swal.fire({
-                title: "Acción inválida",
-                text: "No es posible eliminar el último hijo",
-                icon: "warning",
-                confirmButtonText: "Aceptar",
-                buttonsStyling: false,
-                customClass: {
-                    actions: "!w-full",
-                    confirmButton: "w-24 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
-                }
-            });
+            showAlert("Acción inválida", "No es posible eliminar el último hijo", "warning")
             return;
         }
 
@@ -103,56 +94,16 @@ export const LeadForm = () => {
 
     const validateForm = () => {
         if(leadData.caregiverName.trim() === "") {
-            Swal.fire({
-                title: "Acción inválida",
-                text: "No es posible enviar el formulario sin suministrar el nombre del cuidador",
-                icon: "warning",
-                confirmButtonText: "Aceptar",
-                buttonsStyling: false,
-                customClass: {
-                    actions: "!w-full",
-                    confirmButton: "w-24 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
-                }
-            })
+            showAlert("Acción inválida", "No es posible enviar el formulario sin suministrar el nombre del cuidador", "warning")
             return false
         } else if (!regexPhone.test(leadData.caregiverWhatsapp)) {
-            Swal.fire({
-                title: "Acción inválida",
-                text: "No es posible enviar el formulario sin suministrar un número de WhatsApp válido",
-                icon: "warning",
-                confirmButtonText: "Aceptar",
-                buttonsStyling: false,
-                customClass: {
-                    actions: "!w-full",
-                    confirmButton: "w-24 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
-                }
-            })
+            showAlert("Acción inválida", "No es posible enviar el formulario sin suministrar un número de WhatsApp válido", "warning")
             return false
         } else if (leadData.caregiverEmail && !regexMail.test(leadData.caregiverEmail)) {
-            Swal.fire({
-                title: "Acción inválida",
-                text: "Si ingresas un correo, debe tener un formato válido",
-                icon: "warning",
-                confirmButtonText: "Aceptar",
-                buttonsStyling: false,
-                customClass: {
-                    actions: "!w-full",
-                    confirmButton: "w-24 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
-                }
-            })
+            showAlert("Acción inválida", "Si ingresas un correo, debe tener un formato válido", "warning")
             return false
         } else if(leadData.caregiverDataAuthorization === false) {
-            Swal.fire({
-                title: "Acción inválida",
-                text: "No es posible enviar el formulario sin autorizar el tratamiento de datos personales",
-                icon: "warning",
-                confirmButtonText: "Aceptar",
-                buttonsStyling: false,
-                customClass: {
-                    actions: "!w-full",
-                    confirmButton: "w-24 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
-                }
-            })
+            showAlert("Acción inválida", "No es posible enviar el formulario sin autorizar el tratamiento de datos personales", "warning")
             return false
         } else {
             return true
@@ -175,20 +126,21 @@ export const LeadForm = () => {
                 children: formatChildren
             }
 
+            Swal.fire({
+                title: "Enviando...",
+                html: "Por favor espera",
+                showConfirmButton: false,
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                didOpen: () => {
+                    Swal.showLoading()
+                }
+            })
+
             const response = await createLead(formatCaregiver);
 
             if (!response.success) {
-                Swal.fire({
-                    title: "Ha ocurrido un error",
-                    text: "No se pudo guardar la información. Por favor inténtalo de nuevo",
-                    icon: "error",
-                    confirmButtonText: "Aceptar",
-                    buttonsStyling: false,
-                    customClass: {
-                        actions: "!w-full",
-                        confirmButton: "w-24 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
-                    }
-                });
+                showAlert("Ha ocurrido un error", "No se pudo guardar la información. Por favor inténtalo de nuevo", "error")
                 return;
             }
 
@@ -207,30 +159,10 @@ export const LeadForm = () => {
                 ],
             });
 
-            Swal.fire({
-                title: "Registro exitoso",
-                text: "Información guardada correctamente",
-                icon: "success",
-                confirmButtonText: "Aceptar",
-                buttonsStyling: false,
-                customClass: {
-                    actions: "!w-full",
-                    confirmButton: "w-24 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
-                }
-            });
+            showAlert("Registro exitoso", "Información guardada correctamente", "success")
         } catch (error) {
             console.error(error);
-            Swal.fire({
-                title: "Ha ocurrido un error",
-                text: "No pudimos conectar con el servidor, revisa tu conexión e intenta de nuevo",
-                icon: "error",
-                confirmButtonText: "Aceptar",
-                buttonsStyling: false,
-                customClass: {
-                    actions: "!w-full",
-                    confirmButton: "w-24 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
-                }
-            });
+            showAlert("Ha ocurrido un error", "No pudimos conectar con el servidor, revisa tu conexión e intenta de nuevo", "error")
             return;
         }
     };
