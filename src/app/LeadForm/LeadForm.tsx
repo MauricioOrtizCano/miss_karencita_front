@@ -23,6 +23,9 @@ export const LeadForm = () => {
         ],
     });
 
+    const regexPhone = /^\+?[1-9]\d{6,14}$/
+    const regexMail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+
     const handlerChangeInput = (field: string, value: string) => {
         setLeadData((prev) => {
             return {
@@ -43,9 +46,9 @@ export const LeadForm = () => {
                 children: prev.children.map((child, i) =>
                     i === position
                         ? {
-                              ...child,
-                              [field]: value,
-                          }
+                            ...child,
+                            [field]: value,
+                        }
                         : child,
                 ),
             };
@@ -83,6 +86,11 @@ export const LeadForm = () => {
                 text: "No es posible eliminar el último hijo",
                 icon: "warning",
                 confirmButtonText: "Aceptar",
+                buttonsStyling: false,
+                customClass: {
+                    actions: "!w-full",
+                    confirmButton: "w-24 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
+                }
             });
             return;
         }
@@ -93,11 +101,81 @@ export const LeadForm = () => {
         }));
     };
 
+    const validateForm = () => {
+        if(leadData.caregiverName.trim() === "") {
+            Swal.fire({
+                title: "Acción inválida",
+                text: "No es posible enviar el formulario sin suministrar el nombre del cuidador",
+                icon: "warning",
+                confirmButtonText: "Aceptar",
+                buttonsStyling: false,
+                customClass: {
+                    actions: "!w-full",
+                    confirmButton: "w-24 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
+                }
+            })
+            return false
+        } else if (!regexPhone.test(leadData.caregiverWhatsapp)) {
+            Swal.fire({
+                title: "Acción inválida",
+                text: "No es posible enviar el formulario sin suministrar un número de WhatsApp válido",
+                icon: "warning",
+                confirmButtonText: "Aceptar",
+                buttonsStyling: false,
+                customClass: {
+                    actions: "!w-full",
+                    confirmButton: "w-24 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
+                }
+            })
+            return false
+        } else if (leadData.caregiverEmail && !regexMail.test(leadData.caregiverEmail)) {
+            Swal.fire({
+                title: "Acción inválida",
+                text: "Si ingresas un correo, debe tener un formato válido",
+                icon: "warning",
+                confirmButtonText: "Aceptar",
+                buttonsStyling: false,
+                customClass: {
+                    actions: "!w-full",
+                    confirmButton: "w-24 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
+                }
+            })
+            return false
+        } else if(leadData.caregiverDataAuthorization === false) {
+            Swal.fire({
+                title: "Acción inválida",
+                text: "No es posible enviar el formulario sin autorizar el tratamiento de datos personales",
+                icon: "warning",
+                confirmButtonText: "Aceptar",
+                buttonsStyling: false,
+                customClass: {
+                    actions: "!w-full",
+                    confirmButton: "w-24 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
+                }
+            })
+            return false
+        } else {
+            return true
+        }
+    }
+
     const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
+        if(!validateForm()) return
+
         try {
-            const response = await createLead(leadData);
+            const formatChildren: Child[] = leadData.children.filter((child) => typeof child.name === "string" && child.name.trim().length > 0)
+
+            const formatCaregiver: LeadPayload = {
+                caregiverName: leadData.caregiverName,
+                caregiverWhatsapp: leadData.caregiverWhatsapp,
+                caregiverEmail: leadData.caregiverEmail,
+                caregiverDataAuthorization: leadData.caregiverDataAuthorization,
+                children: formatChildren
+            }
+
+            const response = await createLead(formatCaregiver);
 
             if (!response.success) {
                 Swal.fire({
@@ -105,6 +183,11 @@ export const LeadForm = () => {
                     text: "No se pudo guardar la información. Por favor inténtalo de nuevo",
                     icon: "error",
                     confirmButtonText: "Aceptar",
+                    buttonsStyling: false,
+                    customClass: {
+                        actions: "!w-full",
+                        confirmButton: "w-24 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
+                    }
                 });
                 return;
             }
@@ -129,6 +212,11 @@ export const LeadForm = () => {
                 text: "Información guardada correctamente",
                 icon: "success",
                 confirmButtonText: "Aceptar",
+                buttonsStyling: false,
+                customClass: {
+                    actions: "!w-full",
+                    confirmButton: "w-24 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
+                }
             });
         } catch (error) {
             console.error(error);
@@ -137,6 +225,11 @@ export const LeadForm = () => {
                 text: "No pudimos conectar con el servidor, revisa tu conexión e intenta de nuevo",
                 icon: "error",
                 confirmButtonText: "Aceptar",
+                buttonsStyling: false,
+                customClass: {
+                    actions: "!w-full",
+                    confirmButton: "w-24 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D85A30] to-[#D4537E] text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
+                }
             });
             return;
         }
@@ -158,7 +251,7 @@ export const LeadForm = () => {
                             <input
                                 name="caregiverName"
                                 type="text"
-                                placeholder="Tu nombre"
+                                placeholder="Tu nombre*"
                                 onChange={(e) =>
                                     handlerChangeInput(
                                         e.target.name,
@@ -174,12 +267,13 @@ export const LeadForm = () => {
                             <i className="ti ti-brand-whatsapp absolute left-4 top-1/2 -translate-y-1/2 text-[#D4537E] pointer-events-none"></i>
                             <input
                                 name="caregiverWhatsapp"
-                                type="text"
-                                placeholder="WhatsApp"
+                                type="tel"
+                                inputMode="numeric"
+                                placeholder="WhatsApp*"
                                 onChange={(e) =>
                                     handlerChangeInput(
                                         e.target.name,
-                                        e.target.value,
+                                        e.target.value.replace(/\D/g, ""),
                                     )
                                 }
                                 value={leadData.caregiverWhatsapp}

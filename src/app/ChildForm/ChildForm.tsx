@@ -1,5 +1,6 @@
 import { ChildFormProps } from "@/types/lead";
 
+
 export const ChildForm = ({
     handler,
     handlerRemove,
@@ -92,7 +93,7 @@ export const ChildForm = ({
                     value={
                         childInfo.message === undefined ? "" : childInfo.message
                     }
-                    className="w-full px-4 py-2 bg-[#FFFCFA] border border-[#f0dde4] rounded-xl text-sm focus:border-[#D4537E] focus:outline-none transition pl-11 placeholder:text-[#c4a9b4] text-[#c4a9b4] focus:text-[#745d66]"
+                    className="w-full px-4 py-3 bg-white border border-[#f0dde4] rounded-xl text-sm focus:border-[#D4537E] focus:outline-none transition pl-11 placeholder:text-[#c4a9b4] text-[#c4a9b4] focus:text-[#745d66]"
                 />
             </div>
         </div>

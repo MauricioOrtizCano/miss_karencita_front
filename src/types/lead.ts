@@ -1,7 +1,7 @@
 export type AgeRange = "6-8" | "9-12" | "13-18" | "19-24" | "25-36";
 
 export interface Child {
-    name: string;
+    name?: string;
     ageRange?: AgeRange;
     gender?: string;
     message?: string;
