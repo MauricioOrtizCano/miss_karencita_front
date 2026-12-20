@@ -8,7 +8,7 @@ export const Testimonial = () => {
                     {/* Avatar */}
                     <div className="flex-shrink-0">
                         <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-[#FBEAF0] to-[#FCF4F0] border-4 border-[#C9A24B] flex items-center justify-center text-gray-400 flex-shrink-0">
-                            <i className="ti ti-user text-3xl"></i>
+                            <img src="/miss_karencita.svg"/>
                         </div>
                     </div>
 
