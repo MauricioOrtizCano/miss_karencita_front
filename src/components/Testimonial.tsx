@@ -6,9 +6,9 @@ export const Testimonial = () => {
             <Container>
                 <div className="bg-white rounded-3xl p-8 md:p-10 border border-[#f0dde4] flex gap-6 md:gap-8 items-start hover:shadow-lg transition-all">
                     {/* Avatar */}
-                    <div className="flex-shrink-0">
-                        <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-[#FBEAF0] to-[#FCF4F0] border-4 border-[#C9A24B] flex items-center justify-center text-gray-400 flex-shrink-0">
-                            <img src="/miss_karencita.svg"/>
+                    <div className="flex-shrink-0 w-28 sm:w-36 md:w-44">
+                        <div className="w-full">
+                            <img src="/perfil_miss_karencita.jpeg" alt="Karen, Miss Karencita" className="w-full aspect-[3/4] object-cover object-top rounded-2xl border border-[#f0dde4]" />
                         </div>
                     </div>
 
