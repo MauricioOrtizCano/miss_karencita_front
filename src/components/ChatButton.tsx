@@ -35,7 +35,7 @@ export const ChatButton = () => {
                             desarrollo de tu bebé.
                         </p>
                         <a
-                            href="https://wa.me/message/FLJ4S2VYS5ROJ1"
+                            href="https://wa.me/message/QORBR6VUOMP4H1"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-full bg-gradient-to-r from-[#EE8B8B] to-[#D4537E] text-white py-2 rounded-lg font-semibold hover:shadow-md transition-all block text-center"

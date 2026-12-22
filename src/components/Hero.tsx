@@ -61,7 +61,7 @@ export const Hero = ({ onCtaClick }: { onCtaClick?: () => void }) => {
                                 Quiero un plan
                             </button>
                             <a
-                                href="https://wa.me/message/FLJ4S2VYS5ROJ1"
+                                href="https://wa.me/message/QORBR6VUOMP4H1"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center justify-center gap-2 border-2 border-[#8a3d5a] text-[#8a3d5a] px-8 py-4 rounded-full font-semibold hover:bg-[#8a3d5a] hover:text-white transition-all duration-300"

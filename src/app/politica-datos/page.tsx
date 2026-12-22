@@ -13,10 +13,9 @@ const responsable: { label: string; value: string }[] = [
         label: "Responsable",
         value: "Karen Estefanía Espinosa Bermúdez — Miss Karencita",
     },
-    { label: "Identificación", value: "C.C. 1.016.046.685" },
     { label: "Ciudad", value: "Bogotá D.C., Colombia" },
-    { label: "Correo", value: "karenestefaniaespinosa01@gmail.com" },
-    { label: "Teléfono / WhatsApp", value: "310 861 3503" },
+    { label: "Correo", value: "misskarencita.es@gmail.com" },
+    { label: "Teléfono / WhatsApp", value: "305 425 9471" },
     { label: "Sitio web", value: "misskarencita.com" },
 ];
 
@@ -27,7 +26,7 @@ const sections: Section[] = [
         blocks: [
             {
                 k: "p",
-                t: "Karen Estefanía Espinosa Bermúdez, identificada con C.C. No. 1.016.046.685, con domicilio en Bogotá D.C., Colombia, quien desarrolla sus actividades bajo el nombre comercial Miss Karencita, es responsable del tratamiento de los datos personales recolectados a través del sitio web, formularios, canales de contacto y demás medios habilitados para la prestación y promoción de sus servicios. Para efectos de esta política, Miss Karencita será denominada en adelante “el Responsable”. Sus datos de contacto se encuentran en el recuadro superior.",
+                t: "Karen Estefanía Espinosa Bermúdez, con domicilio en Bogotá D.C., Colombia, quien desarrolla sus actividades bajo el nombre comercial Miss Karencita, es responsable del tratamiento de los datos personales recolectados a través del sitio web, formularios, canales de contacto y demás medios habilitados para la prestación y promoción de sus servicios. Para efectos de esta política, Miss Karencita será denominada en adelante “el Responsable”. Sus datos de contacto se encuentran en el recuadro superior.",
             },
         ],
     },
@@ -452,7 +451,7 @@ const sections: Section[] = [
             { k: "h3", t: "18.1. Consultas" },
             {
                 k: "p",
-                t: "Las consultas deberán enviarse al correo karenestefaniaespinosa01@gmail.com. La solicitud deberá permitir identificar al titular y especificar la información requerida. Las consultas serán atendidas dentro de los términos establecidos por la legislación colombiana aplicable.",
+                t: "Las consultas deberán enviarse al correo misskarencita.es@gmail.com. La solicitud deberá permitir identificar al titular y especificar la información requerida. Las consultas serán atendidas dentro de los términos establecidos por la legislación colombiana aplicable.",
             },
             { k: "h3", t: "18.2. Reclamos" },
             {
@@ -487,8 +486,8 @@ const sections: Section[] = [
                 k: "ul",
                 items: [
                     "Responsable: Karen Estefanía Espinosa Bermúdez.",
-                    "Correo: karenestefaniaespinosa01@gmail.com.",
-                    "Teléfono / WhatsApp: 310 861 3503.",
+                    "Correo: misskarencita.es@gmail.com.",
+                    "Teléfono / WhatsApp: 305 425 9471.",
                 ],
             },
         ],
@@ -718,7 +717,7 @@ export default function PoliticaDatos() {
                     Miss Karencita · Karen Estefanía Espinosa Bermúdez · Bogotá
                     D.C., Colombia
                 </p>
-                <p>karenestefaniaespinosa01@gmail.com · misskarencita.com</p>
+                <p>misskarencita.es@gmail.com · misskarencita.com</p>
             </footer>
         </main>
     );
